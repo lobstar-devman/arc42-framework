@@ -1,0 +1,16 @@
+# Settings for scripts/lint-spec.py. Fill this in when the implementation's
+# modules are laid out. See docs/delivery/spec-guide.md.
+
+# The most changed lines of implementation code that one pull request may
+# hold. The lint warns when the existing files that a spec names already
+# total more than this.
+diff_size_limit: 800
+
+# Each module and the path prefixes it owns in the implementation repository,
+# its tests included. A task may change one module only.
+modules: []
+#  - name: orders
+#    paths: [src/orders/, tests/orders/]
+
+# Path prefixes that any task may change, such as a shared contracts folder.
+shared: []

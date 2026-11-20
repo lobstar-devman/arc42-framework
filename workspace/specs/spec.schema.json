@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Task spec front matter",
+  "description": "The machine-read front matter of a task spec. Machines read this block and never the spec's prose. Validated by scripts/lint-spec.py and by the implementation's own checks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "module", "design_commit", "status", "revises", "quality_scenarios", "design_refs", "paths"],
+  "properties": {
+    "id": {
+      "description": "The spec's id. The file name starts with it, for example SPEC-12-sign-in.md.",
+      "type": "string",
+      "pattern": "^SPEC-[0-9]+$"
+    },
+    "module": {
+      "description": "The one module that the task changes.",
+      "type": "string",
+      "minLength": 1
+    },
+    "design_commit": {
+      "description": "The commit of the architecture repository that the spec is written against.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{7,40}$"
+    },
+    "status": {
+      "description": "draft: being written. ready: sent to the test writer. tested: the tests are proved, and are expected to fail until the code lands. done: the code is merged, and the tests are expected to pass. superseded: replaced by a later spec.",
+      "enum": ["draft", "ready", "tested", "done", "superseded"]
+    },
+    "revises": {
+      "description": "The specs whose behaviour this spec changes.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^SPEC-[0-9]+$" }
+    },
+    "quality_scenarios": {
+      "description": "The quality scenarios that the task serves, from chapter 10 or Delivery Quality Requirements.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^QS-[0-9]+$" }
+    },
+    "design_refs": {
+      "description": "What the spec relies on in the design: ids (US-3.2, UC-4.2, A-clerk, S-orders, OP-open, ADR-012, QS-33) and paths in the architecture workspace, with an optional #anchor.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "paths": {
+      "description": "The files and folders that the task may change, relative to the implementation repository. A pull request that changes any other file fails the fast tier.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^(?!/)(?!.*\\.\\.)[^\\\\]+$" }
+    }
+  }
+}

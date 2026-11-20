@@ -3,6 +3,14 @@
 The sources this documentation relies on, in alphabetical order. Pages
 link to an entry here rather than repeat its details.
 
+<a id="arc42-section-1"></a>
+**arc42.** "1. Introduction and Goals". *arc42 Documentation*.
+<https://docs.arc42.org/section-1/>
+
+<a id="arc42-section-6"></a>
+**arc42.** "6. Runtime View". *arc42 Documentation*.
+<https://docs.arc42.org/section-6/>
+
 <a id="arc42-section-7"></a>
 **arc42.** "7. Deployment view". *arc42 Documentation*.
 <https://docs.arc42.org/section-7/>
@@ -58,3 +66,9 @@ Architecture: Working with Stakeholders Using Viewpoints and
 Perspectives*, 2nd edition. Addison-Wesley. The Development viewpoint is
 summarised on the authors' site:
 <https://www.viewpoints-and-perspectives.info/home/viewpoints/development/>
+
+<a id="wikipedia-use-case"></a>
+**Wikipedia contributors.** "Use case", section "Templates".
+*Wikipedia*. It describes the fully dressed use case template and its
+fields, and credits the template to Alistair Cockburn.
+<https://en.wikipedia.org/wiki/Use_case>

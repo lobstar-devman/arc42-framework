@@ -1,0 +1,32 @@
+# The fast tier: runs on every pull request, in minutes. GitHub Actions syntax;
+# adapt it to the project's CI platform. Copy it to .github/workflows/.
+#
+# It runs verify-branch.sh, which checks the branch against its spec (allowed
+# paths, one module, history, diff size) and then runs the fast_tier command in
+# verify.config.yaml: lint, type checks, import rules and the changed module's
+# own tests. The slow tier's checks are in slow.yml.
+name: Fast tier
+
+on:
+  pull_request:
+
+jobs:
+  fast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the checks compare the branch with its base
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pyyaml
+
+      # Install the project's own dependencies here, so that the fast_tier
+      # command can run.
+      # - run: <install command>
+
+      - name: Verify the branch
+        run: bash scripts/verify-branch.sh HEAD --base "origin/${{ github.base_ref }}"

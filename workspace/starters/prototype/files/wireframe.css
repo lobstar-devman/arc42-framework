@@ -1,0 +1,66 @@
+/* A wireframe style sheet for the prototype. Grey boxes, system fonts and no
+   brand: stakeholders judge the screens' content and flow, not their finish.
+   Copy it into the prototype and add a class only when a screen needs one. */
+
+:root {
+  --ink: #222;
+  --line: #888;
+  --fill: #f2f2f2;
+  --accent: #d9d9d9;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+
+/* The banner that says the prototype is thrown away. Keep it on every screen. */
+.prototype-banner {
+  padding: 4px 16px;
+  background: repeating-linear-gradient(45deg, #eee, #eee 10px, #fff 10px, #fff 20px);
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  text-align: center;
+}
+
+.app { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 28px); }
+
+.nav { padding: 16px; border-right: 1px solid var(--line); background: var(--fill); }
+.nav a { display: block; padding: 6px 8px; color: var(--ink); text-decoration: none; border: 1px solid transparent; }
+.nav a[aria-current="page"] { border-color: var(--line); background: #fff; font-weight: 600; }
+
+.screen { padding: 24px; max-width: 960px; }
+.screen h1 { margin: 0 0 4px; font-size: 24px; }
+.screen .address { margin: 0 0 24px; color: #666; font: 13px ui-monospace, monospace; }
+
+.panel { margin: 0 0 24px; padding: 16px; border: 1px solid var(--line); background: #fff; }
+.panel > h2 { margin: 0 0 12px; font-size: 16px; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 6px 10px; border: 1px solid var(--line); text-align: left; }
+th { background: var(--accent); }
+tr[data-clickable] { cursor: pointer; }
+tr[data-clickable]:hover td { background: var(--fill); }
+
+.field { display: block; margin: 0 0 12px; }
+.field > span { display: block; margin: 0 0 2px; font-size: 13px; color: #555; }
+.field input, .field select, .field textarea { width: 100%; padding: 6px 8px; border: 1px solid var(--line); background: #fff; font: inherit; }
+
+button, .button {
+  padding: 6px 14px;
+  border: 1px solid var(--ink);
+  background: var(--accent);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+button[data-kind="delete"] { border-style: dashed; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.actions { display: flex; gap: 8px; margin: 16px 0 0; }
+
+.notice { padding: 8px 12px; border: 1px dashed var(--line); background: var(--fill); }

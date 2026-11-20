@@ -8,6 +8,7 @@ Decisions about how the system is built, checked and run outside production. Dec
 |---|---|---|---|
 | [ADR-001](#adr-001-adopt-mdns-technical-writing-guidance-as-the-documentation-style-guide) | Adopt MDN's technical writing guidance as the documentation style guide | accepted | 2026-09-08 |
 | [ADR-002](#adr-002-keep-development-and-delivery-apart-from-the-production-architecture) | Keep development and delivery apart from the production architecture | accepted | 2026-11-08 |
+| [ADR-003](#adr-003-work-in-phases-with-a-throwaway-prototype-before-development) | Work in phases, with a throwaway prototype before development | accepted | 2026-11-20 |
 
 ### ADR-001: Adopt MDN's technical writing guidance as the documentation style guide
 
@@ -119,3 +120,66 @@ The trade-offs are listed below.
 - **Some topics sit on the line,** such as quality scenarios about
   change safety. Each is placed by the rule, and moved later if the rule
   places it differently.
+
+### ADR-003: Work in phases, with a throwaway prototype before development
+
+**Status:** accepted
+**Date:** 2026-11-20
+
+#### Context
+
+A system that nobody has seen yet gets its first useful feedback when
+stakeholders can use it. The checks that suit a mature production system,
+such as an ADR for every choice, separate spec, test and code sessions,
+protected paths and full continuous integration on every pull request,
+cost time that a design still under review can't repay. Each check also
+holds the work to the standard of the finished system before the design is
+known to be right.
+
+A requirement written as architecture reaches stakeholders in a form they
+can't easily judge. A story says who needs what, and why. A use case says
+how a person and the system interact, step by step, with a path for each
+alternative and failure. A screen shows the same interaction in a form that
+stakeholders can try.
+
+#### Decision
+
+- **The work moves through five phases:** design, prototype, development,
+  staging and production. Each has a goal, constraints, records, checks and
+  exit criteria, set out in [Phases](phases.md).
+- **Requirements are documents of their own,** outside the arc42 chapters:
+  actors, user stories and use cases, with each use-case step citing the
+  story clauses it serves. Chapter 1.1 summarises the use cases, and
+  chapter 1.3 lists only the stakeholders of the architecture.
+- **A throwaway prototype comes before development,** with no continuous
+  integration, no ADRs and no protected paths. Its code isn't carried
+  forward. Decisions that the prototype review exposes become ADRs in the
+  production log.
+- **A UI schematic is kept,** linking each screen and operation to the
+  use-case steps it serves, so a checker can follow every story clause
+  through to a screen.
+- **Development proceeds as a staircase of use-case slices,** each delivered
+  as tasks within one module, under two tiers of continuous integration.
+  The architect declares a step feature-complete, and the person confirms
+  it.
+- **A history record per phase** keeps discarded work and what was
+  learned, apart from the deliverable.
+- **The production/delivery split stays,** as set out in
+  [ADR-002](#adr-002-keep-development-and-delivery-apart-from-the-production-architecture).
+
+#### Consequences
+
+The first release is shaped by stakeholders' use of the screens rather than
+by the architecture alone, and the checks that cost the most apply once the
+design has settled.
+
+The trade-offs are listed below.
+
+- **There are more records to keep linked.** The link checker reports a
+  story clause, use-case step or screen that nothing cites.
+- **The prototype is paid for and thrown away.** Its cost is accepted
+  against the cost of building the wrong system.
+- **A security fix waits for the slow tier to run** at the next step, and
+  passes through the fast tier on its own pull request in the meantime.
+- **The phase boundaries are judgement calls.** A project that skips a phase
+  records the reason in its history record.

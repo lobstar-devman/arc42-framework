@@ -4,7 +4,9 @@
 > pipeline from the sources of truth listed below when they exist.
 
 ## Whitebox Overall System
-_C4 Container diagram — generated from Structurizr DSL (C4 Level 2)._
+_C4 Container diagram — generated from Structurizr DSL (C4 Level 2). Name the
+modules that each use case in [Requirements](../requirements/index.md)
+touches._
 
 ```
 <!-- embed: diagrams/c4/containers.svg -->

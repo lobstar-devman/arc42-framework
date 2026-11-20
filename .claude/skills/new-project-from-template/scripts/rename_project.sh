@@ -45,16 +45,18 @@
 # python3 on PATH. sed ships with Git Bash / any POSIX system.
 set -euo pipefail
 
-usage() { echo "usage: $0 --root DIR --prefix PREFIX [--description TEXT]" >&2; exit 2; }
+usage() { echo "usage: $0 --root DIR --prefix PREFIX [--description TEXT] [--template-commit HASH]" >&2; exit 2; }
 
 ROOT=""
 PREFIX=""
 DESCRIPTION=""
+TEMPLATE_COMMIT=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --root) ROOT="$2"; shift 2 ;;
     --prefix) PREFIX="$2"; shift 2 ;;
     --description) DESCRIPTION="$2"; shift 2 ;;
+    --template-commit) TEMPLATE_COMMIT="$2"; shift 2 ;;
     *) usage ;;
   esac
 done
@@ -121,4 +123,21 @@ if [ -f "$README" ] && grep -qF "$INTRO_START" "$README" && grep -qF "$INTRO_END
   echo "Replaced the template README intro with a project intro."
 else
   echo "warning: README.md has no template-intro markers; left its intro unchanged." >&2
+fi
+
+# Record the template commit this project was exported from, so the project's
+# copy of a starter (workspace/starters/) can later be compared with the
+# template's current files. The new repo shares no git history with the
+# template, so the commit can't be recovered from git. Written after the sed
+# pass, as a plain hash.
+if [ -n "$TEMPLATE_COMMIT" ]; then
+  case "$TEMPLATE_COMMIT" in
+    *[!0-9a-f]*) echo "error: --template-commit must be a git commit hash (got '$TEMPLATE_COMMIT')" >&2; exit 2 ;;
+  esac
+  if [ -d "$ROOT/workspace/starters" ]; then
+    echo "$TEMPLATE_COMMIT" > "$ROOT/workspace/starters/TEMPLATE_COMMIT"
+    echo "Recorded the template commit in workspace/starters/TEMPLATE_COMMIT."
+  else
+    echo "warning: no workspace/starters folder; template commit not recorded." >&2
+  fi
 fi

@@ -1,0 +1,48 @@
+# The slow tier: runs when the architect declares a step feature-complete, and
+# before staging. A person starts it by hand, and it must pass on the main
+# branch before the development phase ends. GitHub Actions syntax; adapt it to
+# the project's CI platform. Copy it to .github/workflows/.
+#
+# Each job runs one of the project's own commands. Replace each `make` target
+# with the project's equivalent, and keep the jobs separate so that a failure
+# names the check that failed.
+name: Slow tier
+
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: The staircase step that is declared feature-complete
+        required: true
+
+jobs:
+  deployment-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make deployment-build   # build the images and start the whole stack
+
+  end-to-end:
+    needs: deployment-build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make end-to-end   # run the use cases of the step against the stack
+
+  full-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make test-all   # every module's tests, not only the changed ones
+
+  mutation-testing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make mutation   # the modules that the step changed
+
+  dependency-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make audit   # known vulnerabilities in the dependencies

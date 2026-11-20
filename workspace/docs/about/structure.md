@@ -9,11 +9,21 @@ that a reader assessing the system sees only the system.
 | Part | What it describes | Who it's for |
 |---|---|---|
 | [Architecture (arc42)](../arc42/01-introduction-and-goals.md) and [Decisions (ADRs)](../decisions/index.md) | The production system: its goals, constraints, structure, behaviour, deployment, concepts, decisions, quality requirements and risks | Anyone who needs to understand or assess the system, such as its owners, assessors and operators |
+| [Requirements](../requirements/index.md) | Who uses the system, what they need, and how they interact with it: the actors, user stories and use cases. They are part of the production side | The stakeholders who accept the requirements, and the people who design and test the system |
 | [Development and Delivery](../delivery/index.md) | How the system is built, checked and run outside production: the development method, non-production environments, delivery quality requirements, delivery risks, and their decisions | The people and agents who build the system |
 | [Sources of Truth](../sources-of-truth/index.md) | Which file each generated diagram and page comes from | Anyone changing the design |
 
 The production chapters may link to Development and Delivery, but never
 rely on it: each one makes sense without it.
+
+## Phases
+
+The work moves through five phases: design, prototype, development, staging
+and production. [Phases](../delivery/phases.md) sets out the goal,
+constraints, records, checks and exit criteria of each, and where each
+record lives. The parts above fill in as the phases run. The
+[History](../delivery/history/index.md) records hold discarded work and
+aren't part of the deliverable.
 
 ## Which part a topic belongs in
 

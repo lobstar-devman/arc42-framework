@@ -15,6 +15,9 @@ authoritative SQL DDL._
 _Generated from DMN decision tables via bpmn.io tooling._
 
 ## Security, Persistence, and other cross-cutting concerns
+_For security, map each actor in [Actors](../requirements/actors.md) to its
+roles. The actors file is the one source of the actors' names._
+
 _Free text, hand-authored, linking out to the relevant source-of-truth
 diagrams above, and following the [Documentation Style Guide](../style-guide.md)._
 

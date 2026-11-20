@@ -77,7 +77,7 @@ URL was mistyped.
    encodes exactly which tokens are safe to replace and, just as
    important, which one to leave alone:
    ```
-   bash scripts/rename_project.sh --root <destination> --prefix <prefix> [--description "<one line>"]
+   bash scripts/rename_project.sh --root <destination> --prefix <prefix> [--description "<one line>"] --template-commit "$(git -C <toolkit-repo-root> rev-parse HEAD)"
    ```
    (Plain bash + sed, not Python -- this runs on the host machine before
    the new project's own Docker image exists, and a bare dev machine can't
@@ -113,6 +113,14 @@ URL was mistyped.
    template README intro"; if it warned about missing markers instead (an
    older template export), tell the user the README intro is still the
    template's rather than silently moving on.
+
+   `--template-commit` is the commit that `git archive HEAD` exported. The
+   script writes it to `workspace/starters/TEMPLATE_COMMIT` in the new
+   project, because the new repo shares no git history with the template, so
+   the commit can't be recovered later. An agent that copies a starter's
+   reference files records it in a `STARTER_COMMIT` file, so a project can see
+   what has improved in the template since. Check the script printed
+   "Recorded the template commit".
 
    Review the script's printed file list against what you'd expect
    (`docker-compose.yml`, `README.md`, `Dockerfile`,

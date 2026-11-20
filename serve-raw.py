@@ -10,7 +10,8 @@ two adjustments over a plain `http.server`:
     architecting-agent.md, mkdocs.yml, ...) is denied with 403 — those are
     toolkit-authoring files, not project/design content. Everything under a
     subdirectory (docs/, and the sources-of-truth directories such as
-    processes/, architecture/, apis/, data-model/, data/) is served normally.
+    processes/, architecture/, apis/, data-model/, data/, ui/, specs/, starters/) is
+    served normally.
 """
 import http.server
 import os

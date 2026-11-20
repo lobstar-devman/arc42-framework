@@ -1,0 +1,40 @@
+# The one configuration file for the checks in this folder. Every setting that
+# depends on the project lives here; the scripts contain no project paths or
+# module names. Adapt each value to the project's repository.
+
+# The branch that pull requests merge into.
+base: origin/main
+
+# Where specs live, and the pattern that names a spec file.
+spec_dir: specs/
+
+# The commit trailer that says which role made a commit: "Role: test-writer"
+# or "Role: coder".
+role_trailer: Role
+
+# Files that hold the tests a spec adds. The coder may not change a test file
+# that came before the coder's first commit.
+test_paths:
+  - tests/
+
+# Files any task may change besides its spec's paths.
+always_allowed:
+  - specs/
+
+# The most changed lines of implementation code that one pull request may
+# hold, and the files that count as implementation code.
+diff_size_limit: 800
+implementation_code:
+  - src/**
+
+# Each module and the path prefixes it owns, its tests included. A task
+# changes one module only. Path prefixes under `shared` belong to no module.
+modules: []
+#  - name: orders
+#    paths: [src/orders/, tests/orders/]
+shared: []
+
+# The command that runs the fast tier's own checks: lint, type checks, import
+# rules and the changed module's tests. verify-branch.sh runs it in a clean
+# worktree of the branch. Leave it empty until the project has one.
+fast_tier: ""

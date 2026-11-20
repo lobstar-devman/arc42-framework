@@ -1,0 +1,7 @@
+# The UI schematic: the screens of the system, the operations performed on
+# each, and the entities those operations act on, each linked to the use-case
+# steps it serves. The format is described in
+# docs/sources-of-truth/ui-schematic.md, and validated by
+# ui/schematic.schema.json. Fill it in during the prototype phase.
+entities: []
+screens: []

@@ -36,8 +36,16 @@ decision that records it. Free text and table, hand-authored._
 
 ## Pages
 
+- [Phases](phases.md): the five phases from design to production, with
+  the goal, constraints, records, checks and exit criteria of each.
 - [Development Method](method.md): the rules that people and agents
   follow when they build the system, and the checks that enforce them.
+- [Working with the Implementation](implementation.md): the roles, the
+  staircase of steps and the route that each task follows.
+- [Spec-Writing Guide](spec-guide.md): the front matter, sections and rules
+  of a task spec, and how the architect lints one.
+- [Starters](starters.md): the prototype and implementation starters, each an
+  arc42 description with generic reference files, for an agent to build from.
 - [Environments](environments.md): the development and staging
   environments.
 - [Delivery Quality Requirements](quality.md): the scenarios that test how
@@ -45,5 +53,7 @@ decision that records it. Free text and table, hand-authored._
 - [Delivery Risks and Technical Debt](risks.md): what could go wrong in
   how the system is built and checked.
 - [Delivery Glossary](glossary.md): the terms used in this section.
+- [History](history/index.md): the discarded work and lessons of each
+  phase. These records aren't part of the deliverable.
 - [Development and Delivery Decisions](decisions.md): the decision log for
   this section.

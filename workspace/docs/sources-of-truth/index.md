@@ -15,6 +15,7 @@ regenerate everything downstream.
 | UML (class/sequence/state) | Mermaid text | `architecture/*.mmd` | Mermaid CLI | `docs/diagrams/mermaid/<name>.svg` |
 | ERD / database design | Mermaid `erDiagram` or SQL DDL | `data-model/*.mmd` or `data-model/schema.sql` | Mermaid CLI | `docs/diagrams/erd/<name>.svg` |
 | Bespoke config/data | JSON + JSON Schema | `data/*.json` + `data/*.schema.json` | validated only, not rendered | n/a |
+| UI screens and operations | YAML + JSON Schema | `ui/schematic.yaml` + `ui/schematic.schema.json` | `scripts/render-schematic.py` | n/a — rendered to a docs page, `docs/requirements/screens.md`, not a diagram |
 
 ### Resolving a diagram back to its source
 
@@ -27,3 +28,4 @@ See the following pages for detail on each format:
 - [OpenAPI](openapi.md)
 - [JSON Schema](json-schema.md)
 - [Mermaid (UML/ERD)](mermaid.md)
+- [UI Schematic](ui-schematic.md)

@@ -112,6 +112,12 @@ shopt -u nullglob
 echo "==> Copying the production decision log (docs/decisions/index.md -> docs/arc42/09-architecture-decisions.md)"
 python3 scripts/copy-decision-log.py
 
+echo "==> Rendering the UI schematic (ui/schematic.yaml -> docs/requirements/screens.md)"
+python3 scripts/render-schematic.py
+
+echo "==> Checking requirement links (report only; run scripts/check-requirement-links.py to fail on problems)"
+python3 scripts/check-requirement-links.py --report-only
+
 echo "==> Linking embed placeholders to generated diagrams"
 python3 scripts/link-embeds.py
 

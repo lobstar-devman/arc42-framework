@@ -14,6 +14,9 @@ change something, edit the source of truth — see
 
 - [Documentation Style Guide](style-guide.md) — the writing conventions
   every hand-authored page on this site follows.
+- [Requirements](requirements/index.md) — who uses the system, what
+  they need, and how they interact with it: actors, user stories and
+  use cases.
 - [Architecture (arc42)](arc42/01-introduction-and-goals.md) — the full
   arc42-structured architecture description.
 - [Sources of Truth](sources-of-truth/index.md) — what format is used for
@@ -34,7 +37,7 @@ same paths, unrendered — on port 8001 (e.g. this page is
 `GET /docs/index.md`, [Sources of Truth](sources-of-truth/index.md) is
 `GET /docs/sources-of-truth/index.md`), alongside every source-of-truth
 directory (`processes/`, `architecture/`, `apis/`, `data-model/`,
-`data/`) that lives outside `docs/` entirely. `GET /` on that port
+`data/`, `ui/`, `specs/`, `starters/`) that lives outside `docs/` entirely. `GET /` on that port
 redirects straight to `/docs/index.md` (this page) rather than listing
 the workspace root. Toolkit-authoring files sitting directly at the
 workspace root (`AGENTS.md`, `CLAUDE.md`, `architecting-agent.md`,
