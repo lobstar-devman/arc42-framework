@@ -16,11 +16,18 @@ mkdir -p "$DIAGRAMS_DIR/c4" "$DIAGRAMS_DIR/mermaid" "$DIAGRAMS_DIR/erd" "$DIAGRA
 # root without --no-sandbox.
 PUPPETEER_CONFIG="$(mktemp)"
 echo '{"args": ["--no-sandbox"]}' > "$PUPPETEER_CONFIG"
-trap 'rm -f "$PUPPETEER_CONFIG"' EXIT
+
+# Mermaid draws entity-relationship boxes with rough.js, which picks random
+# control points for the row dividers on every render. A fixed seed makes the
+# output identical each time, so a regenerated diagram only changes when its
+# source does. Other diagram types ignore it.
+MERMAID_CONFIG="$(mktemp)"
+echo '{"handDrawnSeed": 1}' > "$MERMAID_CONFIG"
+trap 'rm -f "$PUPPETEER_CONFIG" "$MERMAID_CONFIG"' EXIT
 
 render_mermaid() {
   local input="$1" output="$2"
-  mmdc -i "$input" -o "$output" -p "$PUPPETEER_CONFIG" -b white
+  mmdc -i "$input" -o "$output" -p "$PUPPETEER_CONFIG" -c "$MERMAID_CONFIG" -b white
   # Paint flowcharts (all C4 views) as boxes, then arrows, then text. Mermaid's
   # own order hides arrows behind boxes; other diagram types are left alone.
   python3 scripts/layer-svg.py "$output" > /dev/null
@@ -90,6 +97,9 @@ for src in processes/*.bpmn; do
   # mmdc's -b white does) rather than adding a <rect>: the viewBox doesn't
   # start at 0,0, so a rect would only partly cover the canvas.
   sed -i '0,/<svg /s//<svg style="background-color: white" /' "$DIAGRAMS_DIR/bpmn/$name.svg"
+  # bpmn-js gives every arrowhead marker a random id on each render. Renumber
+  # them so the file is identical each time.
+  python3 scripts/stabilise-svg.py "$DIAGRAMS_DIR/bpmn/$name.svg" > /dev/null
   echo "   - bpmn/$name.svg"
 done
 

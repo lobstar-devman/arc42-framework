@@ -85,7 +85,7 @@ No diagram or doc page is ever committed as a manually edited artifact — only 
 
 ## Committing generated diagrams
 
-Commit a generated diagram only when its source of truth changes in the same commit. Mermaid ER diagrams and BPMN don't render identically twice, so the watcher leaves their SVGs modified even when nothing changed. Before committing, check each modified file under `docs/diagrams/` against its source:
+Generated diagrams render identically every time: `generate-docs.sh` seeds Mermaid's rough renderer, which draws entity-relationship boxes, and renumbers the random marker ids in BPMN output (`scripts/stabilise-svg.py`). So a modified file under `docs/diagrams/` means its source of truth or a renderer changed. Commit a changed diagram in the same commit as its source. Use this table to find the source of each generated file:
 
 | Diagram | Source of truth |
 |---|---|
@@ -96,10 +96,7 @@ Commit a generated diagram only when its source of truth changes in the same com
 | `docs/requirements/screens.md` (rendered page, not under `docs/diagrams/`) | `ui/schematic.yaml`, rendered by `scripts/render-schematic.py` |
 | The log table in `docs/arc42/09-architecture-decisions.md`, between its `decision-log` markers (not under `docs/diagrams/`) | The log table in `docs/decisions/index.md`, copied by `scripts/copy-decision-log.py` |
 
-Stage a diagram only if its source is part of the commit. Leave the rest unstaged, and say so when reporting the commit. Don't discard them unless the user asks. There are two exceptions:
-
-- new or deleted diagrams;
-- changes to the renderers (`scripts/generate-docs.sh`, `scripts/layer-svg.py`, the `Dockerfile`), which legitimately change every diagram.
+A generated file that differs from its committed version when neither its source nor a renderer changed means a render isn't deterministic. Don't commit it, and say so when reporting the commit. Don't discard it unless the user asks. One case changes diagrams with no source change: a change to a renderer (`scripts/generate-docs.sh`, `scripts/layer-svg.py`, `scripts/stabilise-svg.py`, the Mermaid or Puppeteer settings, the `Dockerfile`) can change every diagram. Regenerate all of them and commit the result with the renderer change. A new or deleted diagram is committed with its source.
 
 The table repeats the mapping in `scripts/generate-docs.sh`. If the generator gains a new diagram kind (CMMN and DMN have no render step yet), update both.
 
